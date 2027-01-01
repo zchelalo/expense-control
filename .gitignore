@@ -1,3 +1,16 @@
 .env
 .codex
 .agents
+node_modules/
+dist/
+.nx/
+.astro/
+.expo/
+coverage/
+test-results/
+playwright-report/
+apps/api/dist/
+apps/mobile/android/
+apps/mobile/ios/
+
+apps/mobile/modules/**/android/build/

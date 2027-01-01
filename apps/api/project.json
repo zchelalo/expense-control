@@ -1,0 +1,57 @@
+{
+  "name": "api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/api",
+  "projectType": "application",
+  "tags": ["scope:api", "type:app"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": "apps/api",
+        "command": "go run ./cmd/main.go"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "{projectRoot}/go.mod", "{projectRoot}/go.sum"],
+      "options": {
+        "cwd": "apps/api",
+        "commands": [
+          "test -z \"$(gofmt -l internal/modules/ledger internal/modules/account/domain/balance.go internal/modules/movement/domain/description.go internal/modules/movement/adapters/persistence/postgres/movement_repository.go pkg/bootstrap/app.go internal/middleware/access_control.go)\"",
+          "go vet ./..."
+        ],
+        "parallel": false
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "{projectRoot}/go.mod", "{projectRoot}/go.sum"],
+      "options": {
+        "cwd": "apps/api",
+        "command": "go test ./..."
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["production", "{projectRoot}/go.mod", "{projectRoot}/go.sum"],
+      "options": {
+        "cwd": "apps/api",
+        "command": "go build -o dist/expense-control-api ./cmd/main.go"
+      },
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "sqlc": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": "apps/api",
+        "command": "sqlc generate"
+      }
+    }
+  }
+}

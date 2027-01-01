@@ -1,0 +1,107 @@
+---
+import type { Locale } from '../data/content'
+import { content } from '../data/content'
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const copy = content[locale]
+const otherLocale: Locale = locale === 'es' ? 'en' : 'es'
+const otherLabel = otherLocale === 'es' ? 'ES' : 'EN'
+---
+
+<BaseLayout locale={locale} path=''>
+  <header class='site-header'>
+    <a class='logo' href={`/${locale}/`}>
+      <span class='logo-mark' aria-hidden='true'>$</span>
+      Expense Control
+    </a>
+    <nav aria-label={copy.nav.features}>
+      <a href='#features'>{copy.nav.features}</a>
+      <a href='#workflow'>{copy.nav.workflow}</a>
+      <a class='locale-switch' href={`/${otherLocale}/`} hreflang={otherLocale}>
+        {otherLabel}
+      </a>
+      <a class='button button-small' href='/app/'>{copy.nav.app}</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class='hero'>
+      <div class='hero-copy'>
+        <p class='eyebrow'>{copy.hero.eyebrow}</p>
+        <h1>{copy.hero.title}</h1>
+        <p class='lead'>{copy.hero.body}</p>
+        <div class='hero-actions'>
+          <a class='button' href='/app/'>{copy.hero.primary}</a>
+          <a class='button button-secondary' href='/app/'>{copy.hero.secondary}</a>
+        </div>
+        <p class='note'>{copy.hero.note}</p>
+      </div>
+      <aside class='hero-panel' aria-label='Vista previa de la app'>
+        <div class='preview-card'>
+          <span class='preview-label'>{locale === 'es' ? 'Nuevo gasto' : 'New expense'}</span>
+          <strong>$ 214.00</strong>
+          <div class='preview-chips'>
+            <span>{locale === 'es' ? 'Gasto' : 'Expense'}</span>
+            <span>{locale === 'es' ? 'Sin cuenta' : 'No account'}</span>
+            <span>{locale === 'es' ? 'Hoy' : 'Today'}</span>
+          </div>
+          <div class='preview-button'>{locale === 'es' ? 'Guardar gasto' : 'Save expense'}</div>
+        </div>
+        <div class='preview-card preview-card-offset'>
+          <span class='preview-label'>{locale === 'es' ? 'Presupuesto · Despensa' : 'Budget · Groceries'}</span>
+          <div class='preview-amounts'>
+            <strong>$ 2,340</strong>
+            <span>/ $ 3,000</span>
+          </div>
+          <div class='preview-progress'><span></span></div>
+          <small>{locale === 'es' ? '78% usado · En ritmo' : '78% used · On track'}</small>
+        </div>
+      </aside>
+    </section>
+
+    <section class='section' id='features'>
+      <p class='eyebrow'>{locale === 'es' ? 'Funciones' : 'Features'}</p>
+      <h2>{copy.features.title}</h2>
+      <div class='feature-grid'>
+        {copy.features.items.map((item) => (
+          <article class='feature-card'>
+            <span class='feature-tag'>{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class='section workflow' id='workflow'>
+      <p class='eyebrow'>{locale === 'es' ? 'Flujo' : 'Workflow'}</p>
+      <h2>{copy.workflow.title}</h2>
+      <ol class='steps'>
+        {copy.workflow.steps.map((step) => (
+          <li>
+            <span>{step.number}</span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class='cta'>
+      <h2>{copy.cta.title}</h2>
+      <p>{copy.cta.body}</p>
+      <a class='button button-light' href='/app/'>{copy.cta.button}</a>
+    </section>
+  </main>
+
+  <footer class='site-footer'>
+    <p>{copy.footer}</p>
+  </footer>
+</BaseLayout>

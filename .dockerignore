@@ -1,0 +1,12 @@
+.git
+**/.git
+node_modules
+**/node_modules
+.nx
+**/dist
+**/.astro
+**/.expo
+expense-control-back
+expense-control-ui
+test-results
+playwright-report

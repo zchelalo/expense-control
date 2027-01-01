@@ -67,7 +67,7 @@ variable "app_domain_name" {
 
 variable "frontend_image" {
   type        = string
-  description = "Container image URI for the Next.js frontend."
+  description = "Container image URI for the nginx frontend serving Astro landing and React SPA."
   nullable    = false
 }
 

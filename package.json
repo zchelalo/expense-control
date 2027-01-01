@@ -1,0 +1,38 @@
+{
+  "name": "expense-control",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=24.0.0",
+    "pnpm": ">=10.15.0"
+  },
+  "scripts": {
+    "dev": "pnpm nx run-many -t serve --projects=web,landing --parallel=2",
+    "serve:web": "pnpm nx serve web",
+    "serve:landing": "pnpm nx serve landing",
+    "serve:api": "pnpm nx serve api",
+    "lint": "pnpm nx run-many -t lint",
+    "typecheck": "pnpm nx run-many -t typecheck",
+    "test": "pnpm nx run-many -t test",
+    "build": "pnpm nx run-many -t build",
+    "check:sqlc": "node scripts/check-sqlc.mjs",
+    "check:landing": "pnpm nx run landing:typecheck && pnpm nx run landing:lint && pnpm nx run landing:build",
+    "check:web": "pnpm nx run web:lint && pnpm nx run web:typecheck && pnpm nx run web:test && pnpm nx run web:build",
+    "check:api": "pnpm nx run api:lint && pnpm nx run api:test && pnpm nx run api:build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@nx/js": "^22.0.0",
+    "nx": "^22.0.0",
+    "typescript": "~5.9.3",
+    "yaml": "2.9.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@swc/core",
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

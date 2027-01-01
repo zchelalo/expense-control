@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Expense Control",
+    "slug": "expense-control",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-secure-store", "expo-sqlite"],
+    "android": {
+      "package": "me.chelalo.expensecontrol.mobile",
+      "permissions": ["android.permission.POST_NOTIFICATIONS"]
+    },
+    "ios": {
+      "bundleIdentifier": "me.chelalo.expensecontrol.mobile"
+    }
+  }
+}

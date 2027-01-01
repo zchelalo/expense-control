@@ -7,10 +7,31 @@ de la UI, el backend, PostgreSQL y el stack opcional de observabilidad.
 
 La aplicacion se compone de:
 
-- `expense-control-ui`: frontend Next.js.
-- `expense-control-back`: backend Go.
+- `apps/landing`: landing estatica Astro (es/en) servida en `/`.
+- `apps/web`: SPA React (Vite) servida en `/app/`.
+- `apps/api`: backend Go servido por el ALB en `/api/*`.
+- `apps/mobile`: app Expo/React Native; no se despliega en AWS.
 - PostgreSQL: RDS en AWS, Postgres container en local.
 - Observabilidad: Grafana, Prometheus, Loki, Tempo y OpenTelemetry Collector.
+
+Landing, SPA y API comparten el mismo dominio. La imagen del frontend se
+construye desde la raiz del monorepo con `infra/docker/frontend.Dockerfile`
+(nginx sirve Astro en `/` y la SPA con fallback de rutas en `/app/`), mientras
+que el ALB mantiene la regla `/api/*` hacia ECS del backend.
+
+## Monorepo
+
+```bash
+pnpm install --frozen-lockfile
+pnpm check:web
+pnpm check:landing
+pnpm check:api
+pnpm nx run infra:terraform-validate
+```
+
+Los repositorios satelite `expense-control-back` y `expense-control-ui` se
+conservan sin modificar como respaldo de rollback durante la transicion; el
+codigo activo vive en `apps/api` y `apps/web`.
 
 En AWS, la observabilidad es opcional con `enable_observability`. Si esta
 apagada, la aplicacion sigue funcionando y los contenedores usan CloudWatch
@@ -215,8 +236,8 @@ aws ecr get-login-password --region "$AWS_REGION" \
 ```bash
 BACKEND_REPO=$(terraform -chdir=infra/live/dev output -raw backend_ecr_repository_url)
 
-docker build -t expense-control-back:latest ./expense-control-back
-docker tag expense-control-back:latest "$BACKEND_REPO:latest"
+docker build -t expense-control-api:latest ./apps/api
+docker tag expense-control-api:latest "$BACKEND_REPO:latest"
 docker push "$BACKEND_REPO:latest"
 ```
 
@@ -227,15 +248,11 @@ falta ejecutar `run-migrations.sh` a mano en un redeploy normal.
 
 ```bash
 FRONTEND_REPO=$(terraform -chdir=infra/live/dev output -raw frontend_ecr_repository_url)
-FRONTEND_API_URL=$(terraform -chdir=infra/live/dev output -raw api_url)
 
-docker build \
-  --build-arg API_URL="$FRONTEND_API_URL" \
-  --build-arg NEXT_PUBLIC_API_URL="$FRONTEND_API_URL" \
-  -t expense-control-ui:latest \
-  ./expense-control-ui
+# Desde la raíz del monorepo: nginx sirve Astro en / y la SPA en /app/.
+docker build -f infra/docker/frontend.Dockerfile -t expense-control-frontend:latest .
 
-docker tag expense-control-ui:latest "$FRONTEND_REPO:latest"
+docker tag expense-control-frontend:latest "$FRONTEND_REPO:latest"
 docker push "$FRONTEND_REPO:latest"
 ```
 
@@ -388,8 +405,8 @@ Backend:
 ```bash
 BACKEND_REPO=$(terraform -chdir=infra/live/dev output -raw backend_ecr_repository_url)
 
-docker build -t expense-control-back:latest ./expense-control-back
-docker tag expense-control-back:latest "$BACKEND_REPO:latest"
+docker build -t expense-control-api:latest ./apps/api
+docker tag expense-control-api:latest "$BACKEND_REPO:latest"
 docker push "$BACKEND_REPO:latest"
 ```
 
