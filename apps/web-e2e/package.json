@@ -1,0 +1,12 @@
+{
+  "name": "@expense-control/web-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "e2e": "playwright test",
+    "lint": "biome check tests playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0"
+  }
+}
