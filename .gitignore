@@ -12,3 +12,5 @@ playwright-report/
 apps/api/dist/
 apps/mobile/android/
 apps/mobile/ios/
+
+apps/mobile/modules/**/android/build/
