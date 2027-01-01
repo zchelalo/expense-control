@@ -1,0 +1,60 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "!{projectRoot}/dist/**/*",
+      "!{projectRoot}/.astro/**/*",
+      "!{projectRoot}/node_modules/**/*",
+      "!{projectRoot}/test-results/**/*",
+      "!{projectRoot}/playwright-report/**/*",
+      "!{projectRoot}/.expo/**/*",
+      "!{projectRoot}/android/**/*",
+      "!{projectRoot}/ios/**/*"
+    ],
+    "production": [
+      "default",
+      "!{projectRoot}/**/*.test.*",
+      "!{projectRoot}/**/*_test.go",
+      "!{projectRoot}/tests/**/*",
+      "!{projectRoot}/e2e/**/*"
+    ],
+    "jsGlobals": [
+      "{workspaceRoot}/pnpm-lock.yaml",
+      "{workspaceRoot}/pnpm-workspace.yaml",
+      "{workspaceRoot}/package.json",
+      "{workspaceRoot}/nx.json",
+      {
+        "runtime": "node -v"
+      },
+      {
+        "runtime": "pnpm -v"
+      }
+    ]
+  },
+  "targetDefaults": {
+    "build": {
+      "inputs": ["production", "^production"],
+      "cache": true
+    },
+    "lint": {
+      "inputs": ["default", "^production", "{workspaceRoot}/biome.json"],
+      "cache": true
+    },
+    "typecheck": {
+      "inputs": ["default", "^production"],
+      "cache": true
+    },
+    "test": {
+      "inputs": ["default", "^production"],
+      "cache": true
+    },
+    "serve": {
+      "cache": false
+    },
+    "e2e": {
+      "cache": false
+    }
+  },
+  "analytics": false
+}

@@ -1,0 +1,38 @@
+---
+import type { Locale } from '../data/content'
+import { content } from '../data/content'
+import '../styles/global.css'
+
+interface Props {
+  locale: Locale
+  path: string
+}
+
+const { locale, path } = Astro.props
+const copy = content[locale]
+const site = Astro.site ?? new URL('https://expense-control.chelalo.me')
+const canonical = new URL(`/${locale}/${path}`, site).toString()
+const alternateEs = new URL(`/es/${path}`, site).toString()
+const alternateEn = new URL(`/en/${path}`, site).toString()
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta name='description' content={copy.description} />
+    <meta name='theme-color' content='#0f4c4a' />
+    <title>{copy.title}</title>
+    <link rel='canonical' href={canonical} />
+    <link rel='alternate' hreflang='es' href={alternateEs} />
+    <link rel='alternate' hreflang='en' href={alternateEn} />
+    <link rel='alternate' hreflang='x-default' href={alternateEs} />
+    <meta property='og:title' content={copy.title} />
+    <meta property='og:description' content={copy.description} />
+    <meta property='og:type' content='website' />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
