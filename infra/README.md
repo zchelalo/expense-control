@@ -2,8 +2,8 @@
 
 La carpeta `infra` quedó ajustada al alcance real del repo:
 
-- `expense-control-ui`: frontend en Next.js desplegado como contenedor.
-- `expense-control-back`: backend en Go desplegado como contenedor.
+- `apps/landing` (Astro) y `apps/web` (SPA React): frontend único en nginx desplegado como contenedor; landing en `/` y SPA en `/app/`.
+- `apps/api`: backend en Go desplegado como contenedor; recibe `/api/*`.
 - PostgreSQL administrado en RDS para persistencia.
 
 La guia operativa de despliegue esta en
@@ -15,8 +15,8 @@ El entorno `infra/live/dev` ahora crea:
 
 - VPC con subredes públicas y privadas.
 - ALB público con enrutamiento por path:
-  - `/` hacia el frontend.
-  - `/api/*` hacia el backend.
+  - `/` (landing Astro + SPA en `/app/`) hacia el frontend nginx.
+  - `/api/*` hacia el backend Go.
 - ECS Fargate para frontend y backend.
 - Repositorios ECR para ambas imágenes.
 - CloudWatch Logs para ambos servicios.

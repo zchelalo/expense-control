@@ -1,0 +1,17 @@
+{
+  "name": "infra",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "infra",
+  "projectType": "application",
+  "tags": ["scope:infra", "type:infra"],
+  "targets": {
+    "terraform-validate": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "cwd": ".",
+        "command": "bash infra/scripts/validate-terraform.sh"
+      }
+    }
+  }
+}
